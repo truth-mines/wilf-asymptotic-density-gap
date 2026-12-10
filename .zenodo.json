@@ -1,0 +1,64 @@
+{
+  "title": "Strict Asymptotic Wilf Density Gap, Finiteness of Counterexamples at Fixed Embedding Dimension, and Refutation of Zhai's Limit Question (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving that for every fixed embedding dimension e >= 3, there exist explicit positive rational constants b_e > 0 and C_e > 0 such that every numerical semigroup S with e(S) = e, multiplicity m(S) > e, and conductor c(S) > C_e satisfies n(S)/c(S) > 1/e + b_e. Consequences proved in Lean include: (1) for every fixed embedding dimension e, there are only finitely many numerical semigroups of embedding dimension e violating Wilf's conjecture c(S) <= e * n(S); (2) negative resolution of Zhai (2011, arXiv:1111.2779, Section 5, Question 1): for every e >= 3, L = lim_{M -> infinity} F(M, e) exists and satisfies L >= 1/e + b_e > 1/e, so L != 1/e (whereas F(M, 2) = 1/2 identically); and (3) an explicit finite quadratic conductor threshold c(S) + m(S) - 1 >= m(S)(e(S) - 2)(m(S) - 1) implying c(S) <= e(S) * n(S) for e(S) >= 3. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Wilf conjecture",
+    "numerical semigroups",
+    "embedding dimension",
+    "Apery set",
+    "Zhai limit",
+    "combinatorial number theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.2307/2320864",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf02573091",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1111.2779",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4171/jems/807",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-030-40822-0_4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1142/s021819672050023x",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2107.06752",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24804505",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

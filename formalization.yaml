@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Strict Asymptotic Wilf Density Gap, Finiteness of Counterexamples at Fixed Embedding Dimension, and Refutation of Zhai's Limit Question"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving that for every fixed embedding
+    dimension e >= 3, there exist explicit positive rational constants b_e = wilfGap e > 0 and
+    C_e = conductorCutoff e > 0 such that every numerical semigroup S <= N with embedding dimension
+    e(S) = e, multiplicity m(S) > e, and conductor c(S) > C_e satisfies the strict asymptotic Wilf
+    density gap n(S) / c(S) > 1 / e + b_e. The proof lifts the Apéry set of S modulo m(S) to a
+    lexicographically first finite downset B in N^(e-1) of cardinality m(S), establishes exact
+    identities relating the Wilf surplus e * n(S) - c(S) and left-element count n(S) to the
+    fiber-reflection defect of B, proves a sharp finite defect lower bound H >= beta / 2 for every
+    non-simplex downset (yielding the explicit finite quadratic conductor threshold
+    c(S) + m(S) - 1 >= m(S)(e(S) - 2)(m(S) - 1) => c(S) <= e(S) * n(S)), and upgrades this via a
+    discrete two-sweep fiber-refresh covering lemma and a signed-bipyramid binomial packing
+    contradiction to a uniform relative deficit eta >= delta_{e-1} > 0 independent of m(S).
+    Combined with Zhai's factorization bound c(S) + 1 <= (1 + 2 c(S) / m(S))^e, this yields three
+    headline consequences in Lean: (1) strict_wilf_density_gap (in Q and R) for all e >= 3,
+    m(S) > e, and c(S) > C_e; (2) finite_wilf_counterexamples_fixed_embedding_dim, showing that for
+    every fixed e in N only finitely many numerical semigroups of embedding dimension e violate
+    Wilf's conjecture c(S) <= e * n(S) (strictly strengthening Zhai 2011, Theorem 2); and
+    (3) negative resolution of Zhai (2011, arXiv:1111.2779, Section 5, Question 1): for every
+    e >= 3, the limit L = lim_{M -> infinity} F(M, e) exists and satisfies L >= 1 / e + b_e > 1 / e
+    (hence L != 1 / e), whereas F(M, 2) = 1 / 2 identically. Scope boundaries: the symbolic cutoff
+    C_e is astronomically large (so checking the finite range c(S) <= C_e for general e >= 5 is
+    outside scope), and determining the exact value of lim_{M -> infinity} F(M, e) for e >= 3 or
+    resolving Wilf's conjecture for all e >= 5 remain open and outside scope. All 12 theorems in
+    Solution.lean are verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero
+    native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+    - math.NT
+  msc2020:
+    - "20M14"
+    - "11D07"
+    - "05A20"
+sources:
+  - title: >-
+      Strict Asymptotic Wilf Density Gap, Finiteness of Counterexamples at Fixed Embedding
+      Dimension, and Refutation of Zhai's Limit Question via Apéry Downset Defects
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 formalization establishing the Apéry lexicographic downset
+      fiber-reflection identities, the sharp non-simplex downset defect lower bound H >= beta / 2
+      and discrete simplex SDR obstruction, the discrete two-sweep refresh covering and
+      signed-bipyramid binomial packing proof of the uniform relative deficit eta >= delta_{e-1},
+      the strict asymptotic Wilf density gap n(S) / c(S) > 1 / e + b_e, finiteness of Wilf
+      counterexamples at every fixed embedding dimension e, and the negative resolution of Zhai
+      (2011, arXiv:1111.2779, Section 5, Question 1).
+  - title: 'A Circle-Of-Lights Algorithm for the "Money-Changing Problem"'
+    type: paper
+    id: "doi:10.2307/2320864"
+    location: "The American Mathematical Monthly 85(7) (1978), 562-565"
+    authors:
+      - Herbert S. Wilf
+    relationship: background
+    note: >-
+      Poses Wilf's conjecture: for every numerical semigroup S with embedding dimension e(S),
+      conductor c(S), and left-element count n(S) = |S cap [0, c(S))|, c(S) <= e(S) * n(S),
+      equivalently n(S) / c(S) >= 1 / e(S).
+  - title: "On numerical semigroups"
+    type: paper
+    id: "doi:10.1007/bf02573091"
+    location: "Semigroup Forum 35(1) (1987), 63-83, Theorem 20"
+    authors:
+      - Ralf Fröberg
+      - Christian Gottlieb
+      - Roland Häggkvist
+    relationship: background
+    note: >-
+      Early foundational work on Wilf's conjecture, proving it for embedding dimension e <= 3,
+      for maximal embedding dimension e = m, and for small left-element counts.
+  - title: "An asymptotic result concerning a question of Wilf"
+    type: paper
+    id: "doi:10.48550/arXiv.1111.2779"
+    location: "arXiv:1111.2779v1 [math.CO] (2011), Theorems 1 and 2, Lemmas 3 and 4, Section 5 Question 1"
+    authors:
+      - Alex Zhai
+    relationship: background
+    note: >-
+      Proved that for every fixed k and epsilon > 0, all but finitely many numerical semigroups of
+      embedding dimension k satisfy n(S) / c(S) > 1 / k - epsilon (Theorem 2), using the
+      factorization bound in Lemma 4, and posed Section 5 Question 1 asking whether
+      lim_{M -> infinity} F(M, k) = 1 / k. Our theorems strict_wilf_density_gap,
+      finite_wilf_counterexamples_fixed_embedding_dim, zhai_limit_exists_and_ge, and
+      zhai_limit_ne_inv strengthen Theorem 2 to a strict gap 1 / e + b_e > 1 / e (eliminating all
+      but finitely many Wilf counterexamples at every fixed e) and answer Section 5 Question 1
+      negatively for every e >= 3.
+  - title: "Wilf's conjecture and Macaulay's theorem"
+    type: paper
+    id: "doi:10.4171/jems/807"
+    location: "Journal of the European Mathematical Society 20(9) (2018), 2105-2129"
+    authors:
+      - Shalom Eliahou
+    relationship: background
+    note: >-
+      Proves Wilf's conjecture whenever c(S) <= 3 m(S), complementing large-conductor regimes such
+      as our quadratic conductor threshold and strict asymptotic gap.
+  - title: "Conjecture of Wilf: A Survey"
+    type: paper
+    id: "doi:10.1007/978-3-030-40822-0_4"
+    location: "Numerical Semigroups, Springer INdAM Series 40 (2020), 39-62; arXiv:1902.03461"
+    authors:
+      - Manuel Delgado
+    relationship: background
+    note: >-
+      Standard survey of Wilf's conjecture summarizing fixed-multiplicity, fixed-embedding-dimension,
+      and asymptotic approaches, including Zhai (2011).
+  - title: "Wilf's conjecture in fixed multiplicity"
+    type: paper
+    id: "doi:10.1142/s021819672050023x"
+    location: "International Journal of Algebra and Computation 30(4) (2020), 861-882; arXiv:1903.04342"
+    authors:
+      - Winfried Bruns
+      - Pedro A. García-Sánchez
+      - Christopher O'Neill
+      - Dane Wilburne
+    relationship: background
+    note: >-
+      Studies Wilf's conjecture at fixed multiplicity m via Kunz polyhedra and proves that for
+      each fixed m, only finitely many numerical semigroups of multiplicity m can violate Wilf's
+      conjecture. Our theorem finite_wilf_counterexamples_fixed_embedding_dim proves the analogous
+      finiteness result at every fixed embedding dimension e (with m unbounded).
+  - title: "A lower bound for the Wilf density, deduced from a result of Zhai"
+    type: paper
+    id: "doi:10.48550/arXiv.2107.06752"
+    location: "arXiv:2107.06752 [math.CO] (2021)"
+    authors:
+      - Michael Hellus
+      - Anton Rechenauer
+      - Rolf Waldi
+    relationship: background
+    note: >-
+      Applies Zhai's framework to deduce a lower bound on the Wilf density (2 / (e^2 - e + 2),
+      strictly below 1 / e for e >= 4); our uniform relative deficit eta >= delta_{e-1} upgrades
+      Zhai's asymptotic threshold to a strict gap 1 / e + b_e > 1 / e for every e >= 3.
+  - title: "Wilf's Conjecture: A Lower Bound on e·n(S)−c(S) for 3≤e<m: Wilf's numerical semigroup conjecture (1978): a sharp bound from the second generator"
+    type: paper
+    id: "doi:10.5281/zenodo.24804505"
+    location: "Zenodo preprint (2026-12-04)"
+    authors:
+      - Yi Yu
+    relationship: background
+    note: >-
+      Independent unformalized note obtaining a finite surplus bound in terms of the second
+      generator a and multiplicity m, distinct from the uniform multiplicity-independent relative
+      deficit eta >= delta_{e-1} and strict asymptotic density gap proved and formalized here.
+related_formalizations:
+  - id: "PALOMAR-2026-11-29-000048"
+    relationship: other
+    note: >-
+      Lean 4 formalization of Theorem 20 of Fröberg, Gottlieb, and Häggkvist (1987) proving Wilf's
+      conjecture for all numerical semigroups with embedding dimension e(S) <= 3; complementary to
+      our arbitrary-e asymptotic density gap, finiteness theorem, and Zhai-limit refutation.
+  - id: "PALOMAR-2026-12-03-000023"
+    relationship: other
+    note: >-
+      Lean 4 formalization of Wilf's conjecture for embedding dimension e(S) = 4; complementary to
+      our results holding for every fixed embedding dimension e >= 3.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 12 headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Out of scope: checking the finite range
+    c(S) <= conductorCutoff e for general e >= 5, determining the exact value of
+    lim_{M -> infinity} F(M, e) for e >= 3, and proving Wilf's conjecture for all e >= 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical discovery, numerical/Kunz-polytope testing, prior-art searches,
+        and the Lean 4.35.0 formalization in the source workspace (completed 2026-12-05 and
+        2026-12-08; per-commit model identifiers were not logged in git metadata); (2) an
+        adversarial audit of the mathematical argument and Lean proof structure; and (3) an
+        Antigravity agent session on 2026-12-10 carrying out the standalone Palomar Comparator
+        packaging, refactoring the public interface to proof-free Challenge.lean definitions with
+        explicit non-vacuity and minimal-generator certification theorems, verifying all citations
+        live, and running the deterministic hygiene audit, remote Lean/Comparator checks, and
+        Palomar mechanical preflight.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all 12 theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons and prior-art
+    searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling and scope details deserve explicit disclosure:
+    (1) Totalized invariants on AddSubmonoid N: conductor, leftCount, multiplicity, and
+    embeddingDim are totalized via sInf and Set.ncard on arbitrary S : AddSubmonoid N so that
+    Challenge.lean contains zero proof terms in its definitions (and zero _private constants). On
+    non-numerical submonoids, sInf or Set.ncard may return the junk value 0; every theorem restricts
+    to genuine numerical semigroups IsNumericalSemigroup S, isMinimalGen_spec certifies that
+    {x | IsMinimalGen S x} is finite, generates S, and is contained in every generating set of S,
+    and exists_numericalSemigroup_with_embeddingDim_and_multiplicity witnesses non-vacuity for all
+    2 <= e <= m with m <= conductor S.
+    (2) Sharpness of the hypothesis e(S) < m(S) in strict_wilf_density_gap: maximal-embedding-
+    dimension numerical semigroups S = <e, k*e + 1, ..., k*e + e - 1> (k >= 1) have
+    e(S) = m(S) = e, arbitrarily large conductor c(S) = k*e, and density n(S) / c(S) = 1 / e
+    exactly. Thus m(S) > e(S) is mathematically necessary for a strict density gap above 1 / e as
+    c(S) -> infinity, whereas wilf_of_multiplicity_eq_embeddingDim proves c(S) <= e(S) * n(S)
+    directly whenever m(S) = e(S), so finite_wilf_counterexamples_fixed_embedding_dim requires no
+    hypothesis on m(S).
+    (3) Boundary values e < 2 in zhaiF: for every e >= 2 and every numerical semigroup S with
+    embeddingDim S = e, one has 0 < conductor S, so every fraction (leftCount S : R) / (conductor S : R)
+    in zhaiDensitySet M e has strictly positive denominator and no 0 / 0 totalization artifact
+    occurs. For e = 0 or e = 1, zhaiDensitySet M e may be empty or contain 0 / 0 = 0; all theorems
+    about zhaiF restrict to e = 2 (zhaiF_eq_half_of_dim_two) or e >= 3 (zhai_limit_exists_and_ge,
+    zhai_limit_ne_inv).
+    (4) Magnitude of explicit symbolic constants: wilfGap e > 0 and conductorCutoff e > 0 are
+    completely explicit rational functions of e, not opaque existential constants, but
+    conductorCutoff e grows rapidly with e (for example, conductorCutoff 5 has over 160 decimal
+    digits). Consequently, verifying Wilf's conjecture below conductorCutoff e for general e >= 5
+    and computing the exact value of lim_{M -> infinity} F(M, e) for e >= 3 remain open and out of
+    scope.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated prior-art searches (2026-12-05, 2026-12-08, and 2026-12-10), live DOI/arXiv/Zenodo citation verification, and deterministic repository audit (not kernel-verified)"
+    - "Adversarial agent audit of the mathematical argument, Apéry downset identities, and Lean statement fidelity"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator check (direct and renamed-module) on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Automated prior-art searches on 2026-12-05,
+    2026-12-08, and 2026-12-10 across arXiv, OpenAlex, Crossref, Zenodo, Delgado's survey
+    (arXiv:1902.03461), Zhai's manuscript (arXiv:1111.2779), and the live Palomar Registry found no
+    prior proof or formalization of a strict asymptotic Wilf density gap above 1 / e, finiteness of
+    Wilf counterexamples at arbitrary fixed embedding dimension e >= 5, or a negative resolution of
+    Zhai's Section 5 Question 1. Coverage limits apply outside the searched venues.
+alignment:
+  namespace: WilfDensityGap
+  statements:
+    - source: "Unique finite minimal generating set characterization for every numerical semigroup S"
+      lean: "WilfDensityGap.isMinimalGen_spec"
+      module: Challenge
+      status: proved
+      note: "Certifies that {x | IsMinimalGen S x} is finite, generates S, and is contained in every generating set of S."
+    - source: "Non-vacuity witness: for every 2 <= e <= m, there exists a numerical semigroup S with e(S) = e, m(S) = m, and c(S) >= m"
+      lean: "WilfDensityGap.exists_numericalSemigroup_with_embeddingDim_and_multiplicity"
+      module: Challenge
+      status: proved
+      note: "Constructed explicitly as the interval semigroup <m, m + 1, ..., m + e - 1>."
+    - source: "Strict positivity of the explicit rational density gap b_e = wilfGap e for every e >= 3"
+      lean: "WilfDensityGap.wilfGap_pos"
+      module: Challenge
+      status: proved
+    - source: "Maximal-embedding-dimension boundary case: m(S) = e(S) implies c(S) <= e(S) * n(S)"
+      lean: "WilfDensityGap.wilf_of_multiplicity_eq_embeddingDim"
+      module: Challenge
+      status: proved
+    - source: "Classical Sylvester symmetry in embedding dimension e(S) = 2: 2 * n(S) = c(S)"
+      lean: "WilfDensityGap.two_mul_leftCount_eq_conductor_of_embeddingDim_eq_two"
+      module: Challenge
+      status: proved
+    - source: "Explicit finite quadratic conductor threshold: e(S) >= 3 and c(S) + m(S) - 1 >= m(S)(e(S) - 2)(m(S) - 1) imply c(S) <= e(S) * n(S)"
+      lean: "WilfDensityGap.wilf_of_conductor_ge_quadratic_threshold"
+      module: Challenge
+      status: proved
+    - source: "Strict asymptotic Wilf density gap (in Q): for e(S) >= 3, m(S) > e(S), and c(S) > conductorCutoff e(S), n(S) / c(S) > 1 / e(S) + wilfGap e(S)"
+      lean: "WilfDensityGap.strict_wilf_density_gap"
+      module: Challenge
+      status: proved
+    - source: "Strict asymptotic Wilf density gap (in R): for e(S) >= 3, m(S) > e(S), and c(S) > conductorCutoff e(S), n(S) / c(S) > 1 / e(S) + wilfGap e(S)"
+      lean: "WilfDensityGap.strict_wilf_density_gap_real"
+      module: Challenge
+      status: proved
+    - source: "Finiteness of Wilf counterexamples at every fixed embedding dimension e in N"
+      lean: "WilfDensityGap.finite_wilf_counterexamples_fixed_embedding_dim"
+      module: Challenge
+      status: proved
+      note: "Strictly strengthens Zhai (2011, arXiv:1111.2779, Theorem 2) from n(S) / c(S) > 1 / e - epsilon to full finiteness of Wilf counterexamples."
+    - source: "Zhai's asymptotic density function at embedding dimension e = 2: F(M, 2) = 1 / 2 identically for all M"
+      lean: "WilfDensityGap.zhaiF_eq_half_of_dim_two"
+      module: Challenge
+      status: proved
+    - source: "Existence and strict lower bound for Zhai's limit: for every e >= 3, lim_{M -> infinity} F(M, e) exists and is at least 1 / e + wilfGap e"
+      lean: "WilfDensityGap.zhai_limit_exists_and_ge"
+      module: Challenge
+      status: proved
+    - source: "Negative resolution of Zhai (2011, arXiv:1111.2779, Section 5, Question 1): for every e >= 3, lim_{M -> infinity} F(M, e) != 1 / e"
+      lean: "WilfDensityGap.zhai_limit_ne_inv"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

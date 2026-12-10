@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WilfDensityGap.isMinimalGen_spec",
+    "WilfDensityGap.exists_numericalSemigroup_with_embeddingDim_and_multiplicity",
+    "WilfDensityGap.wilfGap_pos",
+    "WilfDensityGap.wilf_of_multiplicity_eq_embeddingDim",
+    "WilfDensityGap.two_mul_leftCount_eq_conductor_of_embeddingDim_eq_two",
+    "WilfDensityGap.wilf_of_conductor_ge_quadratic_threshold",
+    "WilfDensityGap.strict_wilf_density_gap",
+    "WilfDensityGap.strict_wilf_density_gap_real",
+    "WilfDensityGap.finite_wilf_counterexamples_fixed_embedding_dim",
+    "WilfDensityGap.zhaiF_eq_half_of_dim_two",
+    "WilfDensityGap.zhai_limit_exists_and_ge",
+    "WilfDensityGap.zhai_limit_ne_inv"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
